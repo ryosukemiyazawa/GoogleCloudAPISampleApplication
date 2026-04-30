@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GA4データ取得結果</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <h1 class="mb-4">GA4 データ取得</h1>
+
+        <div class="alert alert-success">
+            <p class="mb-0">トークン読み込み成功（取得日時: {{ token_created }}）</p>
+        </div>
+
+        <h2>レポート結果（過去7日間）</h2>
+
+        {% if rows %}
+        <table class="table table-bordered bg-white">
+            <thead class="table-light">
+                <tr>
+                    <th>日付</th>
+                    <th>ページパス</th>
+                    <th>ページビュー</th>
+                    <th>アクティブユーザー</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.date }}</td>
+                    <td>{{ row.page_path }}</td>
+                    <td>{{ row.page_views }}</td>
+                    <td>{{ row.active_users }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>データがありません。</p>
+        {% endif %}
+
+        <h3>メタ情報</h3>
+        <pre class="bg-white p-3 border rounded">プロパティID: {{ property_id }}
+行数: {{ row_count }}</pre>
+
+        <a href="/" class="btn btn-secondary">戻る</a>
+    </div>
+</body>
+</html>

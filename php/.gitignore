@@ -1,0 +1,28 @@
+# Composer
+/vendor/
+
+# 認証情報・トークン（機密情報）
+credentials.json
+token.json
+
+# 環境設定
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log
+
+# キャッシュ
+/cache/
+*.cache

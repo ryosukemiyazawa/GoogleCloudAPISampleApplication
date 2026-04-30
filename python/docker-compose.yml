@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "15000:5000"
+    volumes:
+      - .:/app
+      - ../credentials.json:/app/credentials.json:ro
+    environment:
+      - FLASK_ENV=development
+      - FLASK_DEBUG=1
+      - OAUTHLIB_INSECURE_TRANSPORT=1

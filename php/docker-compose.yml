@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+      - "18000:80"
+    volumes:
+      - .:/var/www/html
+      - ../credentials.json:/var/www/html/credentials.json:ro
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html/public

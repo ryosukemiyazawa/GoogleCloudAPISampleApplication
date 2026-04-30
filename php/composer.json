@@ -1,0 +1,17 @@
+{
+    "name": "miyazawa/2026_miyai",
+    "autoload": {
+        "psr-4": {
+            "Miyazawa\\2026Miyai\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "miyazawa",
+            "email": "ryosukemiyazawa@gmail.com"
+        }
+    ],
+    "require": {
+        "google/apiclient": "^2.0"
+    }
+}
